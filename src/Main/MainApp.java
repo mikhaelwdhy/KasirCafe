@@ -1,7 +1,7 @@
 package main;
 
-import view.LoginView;
-import view.ModernUI;
+import View.LoginView;
+import View.ModernUI;
 
 import javax.swing.SwingUtilities;
 

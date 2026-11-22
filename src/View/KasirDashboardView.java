@@ -3,7 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package View;
-
+import Config.Koneksi;
+import Config.Session;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author JOSUA FELIX TEHE
@@ -16,8 +24,31 @@ public class KasirDashboardView extends javax.swing.JFrame {
      * Creates new form KasirDashboardView
      */
     public KasirDashboardView() {
-        initComponents();
-    }
+        initComponents();   
+        txtJumlah.setModel(new javax.swing.SpinnerNumberModel(0, 0, 999, 1));
+    txtJumlah.addChangeListener(e -> jumlahBerubah());
+
+    jTable2.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+    jTable2.getSelectionModel().addListSelectionListener(e -> {
+        if (!e.getValueIsAdjusting()) barisDipilih();
+    });
+
+    // CASH dan QRIS tidak bisa dipilih bersamaan
+    javax.swing.ButtonGroup grup = new javax.swing.ButtonGroup();
+    grup.add(txtCash);
+    grup.add(txtQris);
+    txtCash.addActionListener(e -> metodeBerubah());
+    txtQris.addActionListener(e -> metodeBerubah());
+
+    txtPembayaran.setEnabled(false);
+    txtPembayaran.addKeyListener(new java.awt.event.KeyAdapter() {
+        @Override
+        public void keyReleased(java.awt.event.KeyEvent e) {
+            hitungKembalian();
+        }
+    });
+    muatMenu();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,13 +66,13 @@ public class KasirDashboardView extends javax.swing.JFrame {
         jTable2 = new javax.swing.JTable();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jSpinner1 = new javax.swing.JSpinner();
+        txtJumlah = new javax.swing.JSpinner();
         jLabel4 = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
-        jCheckBox2 = new javax.swing.JCheckBox();
+        txtCash = new javax.swing.JCheckBox();
+        txtQris = new javax.swing.JCheckBox();
         jButton1 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtPembayaran = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
@@ -105,20 +136,20 @@ public class KasirDashboardView extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("METODE");
 
-        jSpinner1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtJumlah.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("TOTAL");
 
-        jCheckBox1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jCheckBox1.setForeground(new java.awt.Color(255, 255, 255));
-        jCheckBox1.setText("CASH");
-        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
+        txtCash.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtCash.setForeground(new java.awt.Color(255, 255, 255));
+        txtCash.setText("CASH");
+        txtCash.addActionListener(this::txtCashActionPerformed);
 
-        jCheckBox2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jCheckBox2.setForeground(new java.awt.Color(255, 255, 255));
-        jCheckBox2.setText("QRIS");
+        txtQris.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtQris.setForeground(new java.awt.Color(255, 255, 255));
+        txtQris.setText("QRIS");
 
         jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
@@ -136,7 +167,9 @@ public class KasirDashboardView extends javax.swing.JFrame {
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel7.setText("Rp...");
+        jLabel7.setPreferredSize(new java.awt.Dimension(150, 20));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -145,7 +178,7 @@ public class KasirDashboardView extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jButton1))
@@ -158,18 +191,20 @@ public class KasirDashboardView extends javax.swing.JFrame {
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel6)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(111, 111, 111)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jSpinner1, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
-                                .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addComponent(jCheckBox1)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jCheckBox2)))
-                            .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtJumlah)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                        .addComponent(txtCash)
+                                        .addGap(38, 38, 38)
+                                        .addComponent(txtQris))
+                                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(30, 30, 30)))
                 .addContainerGap())
         );
@@ -181,20 +216,20 @@ public class KasirDashboardView extends javax.swing.JFrame {
                 .addGap(0, 0, 0)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(2, 2, 2)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jLabel7))
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(jCheckBox1)
-                    .addComponent(jCheckBox2))
+                    .addComponent(txtCash)
+                    .addComponent(txtQris))
                 .addGap(3, 3, 3)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6))
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -205,11 +240,13 @@ public class KasirDashboardView extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Segoe UI Black", 1, 10)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("KELUAR");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(111, 78, 55));
         jButton3.setFont(new java.awt.Font("Segoe UI Black", 1, 10)); // NOI18N
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("RIWAYAT");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -259,13 +296,84 @@ public class KasirDashboardView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+    private void txtCashActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCashActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox1ActionPerformed
+    }//GEN-LAST:event_txtCashActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        if (total <= 0) {
+        JOptionPane.showMessageDialog(this, "Pilih menu dan jumlahnya dulu!");
+        return;
+    }
+    if (!txtCash.isSelected() && !txtQris.isSelected()) {
+        JOptionPane.showMessageDialog(this, "Pilih metode pembayaran (CASH atau QRIS)!");
+        return;
+    }
+
+    String metode;
+    double bayar = total;
+    double kembali = 0;
+
+    if (txtCash.isSelected()) {
+        metode = "CASH";
+        try {
+            bayar = Double.parseDouble(txtPembayaran.getText().trim());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Masukkan nominal pembayaran berupa angka!");
+            return;
+        }
+        if (bayar < total) {
+            JOptionPane.showMessageDialog(this, "Uang kurang Rp " + (long) (total - bayar));
+            return;
+        }
+        kembali = bayar - total;
+    } else {
+        metode = "QRIS";
+    }
+
+    java.util.List<String[]> items = new java.util.ArrayList<>();
+    java.util.Set<String> kat = new java.util.LinkedHashSet<>();
+    DefaultTableModel modelStruk = (DefaultTableModel) jTable2.getModel();
+    for (int i = 0; i < listQty.size(); i++) {
+        if (listQty.get(i) > 0) {
+            kat.add(modelStruk.getValueAt(i, 1).toString());
+            items.add(new String[]{
+                String.valueOf(listQty.get(i)),
+                modelStruk.getValueAt(i, 0).toString(),
+                String.format("%,d", listHarga.get(i).longValue()).replace(',', '.'),
+                String.format("%,d", (long) (listHarga.get(i) * listQty.get(i))).replace(',', '.')
+            });
+        }
+    }
+    double totalStruk = total;
+
+    if (!kurangiStok()) return;
+
+    String faktur = new java.text.SimpleDateFormat("yyMMddHHmmss").format(new java.util.Date());
+    simpanRiwayat(faktur, String.join(", ", kat), totalStruk, metode);
+
+    CetakStrukView struk = new CetakStrukView();
+    struk.isiStruk(faktur, metode, totalStruk, items);
+    struk.setVisible(true);
+
+    txtPembayaran.setText("");
+    txtJumlah.setValue(0);
+    muatMenu();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+     this.dispose();
+        if ("admin".equalsIgnoreCase(Session.role)) {
+            new AdminDashboardView().setVisible(true);
+        } else {
+            new LoginView().setVisible(true);
+        }
+
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        new RiwayatTransaksiView().setVisible(true);
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -296,8 +404,6 @@ public class KasirDashboardView extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -308,8 +414,170 @@ public class KasirDashboardView extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JSpinner jSpinner1;
     private javax.swing.JTable jTable2;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JCheckBox txtCash;
+    private javax.swing.JSpinner txtJumlah;
+    private javax.swing.JTextField txtPembayaran;
+    private javax.swing.JCheckBox txtQris;
     // End of variables declaration//GEN-END:variables
+
+       private final java.util.List<Integer> listId    = new java.util.ArrayList<>();
+    private final java.util.List<Integer> listStok  = new java.util.ArrayList<>();
+    private final java.util.List<Double>  listHarga = new java.util.ArrayList<>();
+    private final java.util.List<Integer> listQty   = new java.util.ArrayList<>();
+    private boolean sedangIsiSpinner = false;
+    private double total = 0;
+
+    private void muatMenu() {
+        DefaultTableModel model = (DefaultTableModel) jTable2.getModel();
+        model.setRowCount(0);
+        listId.clear(); listStok.clear(); listHarga.clear(); listQty.clear();
+
+        String sql = "SELECT id, nama_menu, kategori, harga, stok FROM menu WHERE stok > 0 ORDER BY nama_menu";
+
+        try (Connection conn = Koneksi.getConnection();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            while (rs.next()) {
+                double harga = rs.getDouble("harga");
+                listId.add(rs.getInt("id"));
+                listStok.add(rs.getInt("stok"));
+                listHarga.add(harga);
+                listQty.add(0);
+                model.addRow(new Object[]{
+                    rs.getString("nama_menu"),
+                    rs.getString("kategori"),
+                    harga,
+                    0
+                });
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+        hitungTotal();
+        hitungKembalian();
+    }
+
+    private void barisDipilih() {
+        int b = jTable2.getSelectedRow();
+        sedangIsiSpinner = true;
+        txtJumlah.setValue(b < 0 ? 0 : listQty.get(b));
+        sedangIsiSpinner = false;
+    }
+
+    private void jumlahBerubah() {
+        if (sedangIsiSpinner) return;
+
+        int b = jTable2.getSelectedRow();
+        int qty = (int) txtJumlah.getValue();
+
+        if (b < 0) {
+            if (qty > 0) {
+                JOptionPane.showMessageDialog(this, "Klik menu di tabel dulu!");
+                sedangIsiSpinner = true;
+                txtJumlah.setValue(0);
+                sedangIsiSpinner = false;
+            }
+            return;
+        }
+
+        if (qty > listStok.get(b)) {
+            JOptionPane.showMessageDialog(this, "Stok tidak cukup! Sisa: " + listStok.get(b));
+            qty = listStok.get(b);
+            sedangIsiSpinner = true;
+            txtJumlah.setValue(qty);
+            sedangIsiSpinner = false;
+        }
+
+        listQty.set(b, qty);
+        ((DefaultTableModel) jTable2.getModel()).setValueAt(listHarga.get(b) * qty, b, 3);
+        hitungTotal();
+        hitungKembalian();
+    }
+
+   private void hitungTotal() {
+    total = 0;
+    for (int i = 0; i < listQty.size(); i++) {
+        total += listHarga.get(i) * listQty.get(i);
+    }
+    jLabel7.setText(String.format("Rp %,d", (long) total).replace(',', '.'));
 }
+
+    private void metodeBerubah() {
+        boolean cash = txtCash.isSelected();
+        txtPembayaran.setEnabled(cash);
+        if (cash) {
+            txtPembayaran.requestFocus();
+        } else {
+            txtPembayaran.setText("");
+        }
+        hitungKembalian();
+    }
+
+    private void hitungKembalian() {
+         if (!txtCash.isSelected()) {
+        jLabel6.setText("KEMBALIAN");
+        return;
+    }
+    try {
+        String s = txtPembayaran.getText().trim();
+        if (s.length() > 9) {
+            jLabel6.setText("Nominal terlalu besar");
+            return;
+        }
+        double bayar = Double.parseDouble(s);
+        long kembali = (long) Math.max(0, bayar - total);
+        jLabel6.setText(String.format("Rp %,d", kembali).replace(',', '.'));
+    } catch (NumberFormatException e) {
+        jLabel6.setText("KEMBALIAN");
+    }
+    }
+
+    private boolean kurangiStok() {
+        String sql = "UPDATE menu SET stok = stok - ? WHERE id = ? AND stok >= ?";
+
+        try (Connection conn = Koneksi.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                for (int i = 0; i < listQty.size(); i++) {
+                    int qty = listQty.get(i);
+                    if (qty <= 0) continue;
+
+                    ps.setInt(1, qty);
+                    ps.setInt(2, listId.get(i));
+                    ps.setInt(3, qty);
+                    if (ps.executeUpdate() == 0) {
+                        conn.rollback();
+                        JOptionPane.showMessageDialog(this, "Stok sudah berubah, coba lagi.");
+                        return false;
+                    }
+                }
+                conn.commit();
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Gagal update stok: " + e.getMessage());
+            return false;
+        }
+    }
+
+   private void simpanRiwayat(String faktur, String kategori, double total, String metode) {
+    RiwayatTransaksiView.buatTabel();
+    String sql = "INSERT INTO riwayat_transaksi (faktur, kategori, total, metode) VALUES (?, ?, ?, ?)";
+    try (Connection conn = Koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setString(1, faktur);
+        ps.setString(2, kategori);
+        ps.setDouble(3, total);
+        ps.setString(4, metode);
+        ps.executeUpdate();
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Gagal simpan riwayat: " + e.getMessage());
+    }
+   }
+}
+

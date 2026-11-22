@@ -1,13 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package View;
 
-/**
- *
- * @author JOSUA FELIX TEHE
- */
+package View;
+import Config.Session;
+import java.sql.PreparedStatement;
+import Config.Koneksi;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 public class AdminDashboardView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminDashboardView.class.getName());
@@ -17,6 +18,7 @@ public class AdminDashboardView extends javax.swing.JFrame {
      */
     public AdminDashboardView() {
         initComponents();
+        tampilData();
     }
 
     /**
@@ -44,41 +46,42 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
-        jTextField7 = new javax.swing.JTextField();
-        jTextField8 = new javax.swing.JTextField();
-        jTextField9 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jSpinner1 = new javax.swing.JSpinner();
-        jTextField13 = new javax.swing.JTextField();
+        txtNama = new javax.swing.JTextField();
+        txtId = new javax.swing.JTextField();
+        txtHarga = new javax.swing.JTextField();
+        txtKategori = new javax.swing.JComboBox<>();
+        txtStok = new javax.swing.JSpinner();
+        txtKode = new javax.swing.JTextField();
         jPanel4 = new javax.swing.JPanel();
         jButton3 = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
+        txtId2 = new javax.swing.JTextField();
+        txtNama2 = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jTextField12 = new javax.swing.JTextField();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        txtHarga2 = new javax.swing.JTextField();
+        txtKategori2 = new javax.swing.JComboBox<>();
         jLabel14 = new javax.swing.JLabel();
-        jSpinner2 = new javax.swing.JSpinner();
-        jTextField14 = new javax.swing.JTextField();
+        txtStok2 = new javax.swing.JSpinner();
+        txtKode2 = new javax.swing.JTextField();
         jPanel5 = new javax.swing.JPanel();
         jButton2 = new javax.swing.JButton();
         jLabel15 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        txtId3 = new javax.swing.JTextField();
         jLabel16 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        txtKode3 = new javax.swing.JTextField();
         jLabel17 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jComboBox3 = new javax.swing.JComboBox<>();
-        jTextField11 = new javax.swing.JTextField();
+        txtNama3 = new javax.swing.JTextField();
+        txtKategori3 = new javax.swing.JComboBox<>();
+        txtHarga3 = new javax.swing.JTextField();
         jLabel20 = new javax.swing.JLabel();
-        jSpinner3 = new javax.swing.JSpinner();
+        txtStok3 = new javax.swing.JSpinner();
         jButton1 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -123,6 +126,11 @@ public class AdminDashboardView extends javax.swing.JFrame {
                 "ID", "KODE", "NAMA", "KATEGORI", "HARGA", "STOK"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Table1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -176,26 +184,27 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("STOK");
 
-        jTextField7.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField7.setForeground(new java.awt.Color(255, 255, 255));
+        txtNama.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtNama.setForeground(new java.awt.Color(111, 78, 55));
 
-        jTextField8.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField8.setForeground(new java.awt.Color(255, 255, 255));
+        txtId.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtId.setForeground(new java.awt.Color(111, 78, 55));
 
-        jTextField9.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField9.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField9.addActionListener(this::jTextField9ActionPerformed);
+        txtHarga.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtHarga.setForeground(new java.awt.Color(111, 78, 55));
+        txtHarga.addActionListener(this::txtHargaActionPerformed);
 
-        jComboBox1.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBox1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jComboBox1.setForeground(new java.awt.Color(255, 255, 255));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
+        txtKategori.setBackground(new java.awt.Color(40, 40, 40));
+        txtKategori.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKategori.setForeground(new java.awt.Color(255, 255, 255));
+        txtKategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
+        txtKategori.addActionListener(this::txtKategoriActionPerformed);
 
-        jSpinner1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtStok.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
 
-        jTextField13.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField13.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField13.addActionListener(this::jTextField13ActionPerformed);
+        txtKode.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKode.setForeground(new java.awt.Color(111, 78, 55));
+        txtKode.addActionListener(this::txtKodeActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -217,17 +226,17 @@ public class AdminDashboardView extends javax.swing.JFrame {
                                 .addComponent(jLabel8)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jTextField9, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.LEADING, 0, 216, Short.MAX_VALUE)
-                                    .addComponent(jTextField13, javax.swing.GroupLayout.Alignment.LEADING))
+                                    .addComponent(txtHarga, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtKategori, javax.swing.GroupLayout.Alignment.LEADING, 0, 216, Short.MAX_VALUE)
+                                    .addComponent(txtKode, javax.swing.GroupLayout.Alignment.LEADING))
                                 .addGap(18, 18, 18)
                                 .addComponent(jLabel10)
                                 .addGap(18, 18, 18)
-                                .addComponent(jSpinner1)))
+                                .addComponent(txtStok)))
                         .addGap(91, 91, 91))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -240,25 +249,25 @@ public class AdminDashboardView extends javax.swing.JFrame {
                 .addGap(33, 33, 33)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(jTextField13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
                     .addComponent(jLabel10)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtKategori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtStok, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
-                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtHarga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -278,13 +287,13 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("ID");
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtId2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtId2.setForeground(new java.awt.Color(111, 78, 55));
+        txtId2.addActionListener(this::txtId2ActionPerformed);
 
-        jTextField5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField5.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField5.addActionListener(this::jTextField5ActionPerformed);
+        txtNama2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtNama2.setForeground(new java.awt.Color(111, 78, 55));
+        txtNama2.addActionListener(this::txtNama2ActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
@@ -302,25 +311,25 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel13.setForeground(new java.awt.Color(255, 255, 255));
         jLabel13.setText("HARGA");
 
-        jTextField12.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField12.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField12.addActionListener(this::jTextField12ActionPerformed);
+        txtHarga2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtHarga2.setForeground(new java.awt.Color(111, 78, 55));
+        txtHarga2.addActionListener(this::txtHarga2ActionPerformed);
 
-        jComboBox2.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBox2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jComboBox2.setForeground(new java.awt.Color(255, 255, 255));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
-        jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
+        txtKategori2.setBackground(new java.awt.Color(40, 40, 40));
+        txtKategori2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKategori2.setForeground(new java.awt.Color(255, 255, 255));
+        txtKategori2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
+        txtKategori2.addActionListener(this::txtKategori2ActionPerformed);
 
         jLabel14.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(255, 255, 255));
         jLabel14.setText("STOK");
 
-        jSpinner2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtStok2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
 
-        jTextField14.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField14.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField14.addActionListener(this::jTextField14ActionPerformed);
+        txtKode2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKode2.setForeground(new java.awt.Color(111, 78, 55));
+        txtKode2.addActionListener(this::txtKode2ActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -341,17 +350,17 @@ public class AdminDashboardView extends javax.swing.JFrame {
                             .addComponent(jLabel13))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNama2, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtId2, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jComboBox2, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jTextField12, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE)
-                                    .addComponent(jTextField14, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE))
+                                    .addComponent(txtKategori2, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txtHarga2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE)
+                                    .addComponent(txtKode2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 216, Short.MAX_VALUE))
                                 .addGap(18, 18, 18)
                                 .addComponent(jLabel14)
                                 .addGap(18, 18, 18)
-                                .addComponent(jSpinner2)))
+                                .addComponent(txtStok2)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -361,24 +370,24 @@ public class AdminDashboardView extends javax.swing.JFrame {
                 .addGap(33, 33, 33)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtId2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtKode2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNama2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtKategori2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel14)
-                    .addComponent(jSpinner2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtStok2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHarga2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel13))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -399,15 +408,15 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel15.setForeground(new java.awt.Color(255, 255, 255));
         jLabel15.setText("ID");
 
-        jTextField2.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(255, 255, 255));
+        txtId3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtId3.setForeground(new java.awt.Color(111, 78, 55));
 
         jLabel16.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel16.setForeground(new java.awt.Color(255, 255, 255));
         jLabel16.setText("KODE");
 
-        jTextField3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField3.setForeground(new java.awt.Color(255, 255, 255));
+        txtKode3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKode3.setForeground(new java.awt.Color(111, 78, 55));
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(255, 255, 255));
@@ -421,23 +430,23 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jLabel19.setForeground(new java.awt.Color(255, 255, 255));
         jLabel19.setText("HARGA");
 
-        jTextField4.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField4.setForeground(new java.awt.Color(255, 255, 255));
+        txtNama3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtNama3.setForeground(new java.awt.Color(111, 78, 55));
 
-        jComboBox3.setBackground(new java.awt.Color(40, 40, 40));
-        jComboBox3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jComboBox3.setForeground(new java.awt.Color(255, 255, 255));
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
-        jComboBox3.addActionListener(this::jComboBox3ActionPerformed);
+        txtKategori3.setBackground(new java.awt.Color(40, 40, 40));
+        txtKategori3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtKategori3.setForeground(new java.awt.Color(255, 255, 255));
+        txtKategori3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "MAKANAN", "MINUMAN" }));
+        txtKategori3.addActionListener(this::txtKategori3ActionPerformed);
 
-        jTextField11.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jTextField11.setForeground(new java.awt.Color(255, 255, 255));
+        txtHarga3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtHarga3.setForeground(new java.awt.Color(111, 78, 55));
 
         jLabel20.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(255, 255, 255));
         jLabel20.setText("STOK");
 
-        jSpinner3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        txtStok3.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -458,16 +467,16 @@ public class AdminDashboardView extends javax.swing.JFrame {
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNama3, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtKategori3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(jLabel20)
                                 .addGap(18, 18, 18)
-                                .addComponent(jSpinner3))
-                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(txtStok3))
+                            .addComponent(txtId3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtKode3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtHarga3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
@@ -476,25 +485,25 @@ public class AdminDashboardView extends javax.swing.JFrame {
                 .addGap(33, 33, 33)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel15)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtId3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtKode3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel16))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNama3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel17))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtKategori3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel18)
                     .addComponent(jLabel20)
-                    .addComponent(jSpinner3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtStok3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19)
-                    .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtHarga3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -508,6 +517,12 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jButton1.setText("KELUAR");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        jButton5.setBackground(new java.awt.Color(111, 78, 55));
+        jButton5.setFont(new java.awt.Font("Segoe UI Black", 1, 10)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(255, 255, 255));
+        jButton5.setText("KASIR");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -518,6 +533,8 @@ public class AdminDashboardView extends javax.swing.JFrame {
                 .addContainerGap(196, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton1)
                 .addContainerGap())
             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -529,12 +546,14 @@ public class AdminDashboardView extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButton1)
-                .addGap(17, 17, 17)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton1)
+                    .addComponent(jButton5))
+                .addGap(15, 15, 15)
                 .addComponent(jLabel2)
                 .addGap(18, 18, 18)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -552,53 +571,271 @@ public class AdminDashboardView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+
+    String idText    = txtId2.getText().trim();    // ID
+    String kode      = txtKode2.getText().trim();   // KODE
+    String nama      = txtNama2.getText().trim();    // NAMA
+    String kategori  = txtKategori2.getSelectedItem().toString(); // KATEGORI
+    String hargaText = txtHarga2.getText().trim();   // HARGA
+    int stok         = (int) txtStok2.getValue();      // STOK
+
+    // Validasi
+    if (idText.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Pilih menu dulu dari tab Lihat Menu!");
+        return;
+    }
+    if (kode.isEmpty() || nama.isEmpty() || hargaText.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Kode, nama, dan harga wajib diisi!");
+        return;
+    }
+
+    int id;
+    double harga;
+    try {
+        id = Integer.parseInt(idText);
+        harga = Double.parseDouble(hargaText);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "ID dan harga harus berupa angka!");
+        return;
+    }
+
+    String sql = "UPDATE menu SET kode_menu = ?, nama_menu = ?, kategori = ?, harga = ?, stok = ? WHERE id = ?";
+
+    try (Connection conn = Koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, kode);
+        ps.setString(2, nama);
+        ps.setString(3, kategori);
+        ps.setDouble(4, harga);
+        ps.setInt(5, stok);
+        ps.setInt(6, id);
+
+        int berubah = ps.executeUpdate();
+
+        if (berubah > 0) {
+            JOptionPane.showMessageDialog(this, "Menu berhasil diperbarui!");
+            bersihkanFormEdit();
+            tampilData();
+        } else {
+            JOptionPane.showMessageDialog(this, "ID " + id + " tidak ditemukan.");
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Gagal memperbarui menu: " + e.getMessage());
+    }
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+
+    String idText    = txtId.getText().trim();   // ID
+    String kode      = txtKode.getText().trim();  // KODE
+    String nama      = txtNama.getText().trim();   // NAMA
+    String kategori  = txtKategori.getSelectedItem().toString(); // KATEGORI
+    String hargaText = txtHarga.getText().trim();   // HARGA
+    int stok         = (int) txtStok.getValue();     // STOK
+
+    // Validasi
+    if (kode.isEmpty() || nama.isEmpty() || hargaText.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Kode, nama, dan harga wajib diisi!");
+        return;
+    }
+
+    double harga;
+    try {
+        harga = Double.parseDouble(hargaText);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Harga harus berupa angka!");
+        return;
+    }
+
+    String sql = "INSERT INTO menu (kode_menu, nama_menu, kategori, harga, stok) VALUES (?, ?, ?, ?, ?)";
+
+    try (Connection conn = Koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setString(1, kode);
+        ps.setString(2, nama);
+        ps.setString(3, kategori);
+        ps.setDouble(4, harga);
+        ps.setInt(5, stok);
+        ps.executeUpdate();
+
+        JOptionPane.showMessageDialog(this, "Menu berhasil ditambahkan!");
+
+        bersihkanFormTambah();
+        tampilData(); // refresh tabel di tab Lihat Menu
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Gagal menambah menu: " + e.getMessage());
+    }
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField9ActionPerformed
+    private void txtHargaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHargaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField9ActionPerformed
+    }//GEN-LAST:event_txtHargaActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+   
+    String idText = txtId3.getText().trim();
+
+    // Validasi
+    if (idText.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Pilih menu dulu dari tab Lihat Menu!");
+        return;
+    }
+
+    int id;
+    try {
+        id = Integer.parseInt(idText);
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "ID harus berupa angka!");
+        return;
+    }
+
+    // Konfirmasi
+    int pilihan = JOptionPane.showConfirmDialog(
+            this,
+            "Yakin ingin menghapus menu \"" + txtNama3.getText() + "\"?",
+            "Konfirmasi Hapus",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE);
+
+    if (pilihan != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    String sql = "DELETE FROM menu WHERE id = ?";
+
+    try (Connection conn = Koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, id);
+        int terhapus = ps.executeUpdate();
+
+        if (terhapus > 0) {
+            JOptionPane.showMessageDialog(this, "Menu berhasil dihapus!");
+            bersihkanFormHapus();
+            tampilData();
+        } else {
+            JOptionPane.showMessageDialog(this, "ID " + id + " tidak ditemukan.");
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Gagal menghapus menu: " + e.getMessage());
+    }
     }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtId2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtId2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtId2ActionPerformed
 
-    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+    private void txtNama2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNama2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5ActionPerformed
+    }//GEN-LAST:event_txtNama2ActionPerformed
 
-    private void jTextField12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField12ActionPerformed
+    private void txtHarga2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHarga2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField12ActionPerformed
+    }//GEN-LAST:event_txtHarga2ActionPerformed
 
-    private void jComboBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox3ActionPerformed
+    private void txtKategori3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKategori3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox3ActionPerformed
+    }//GEN-LAST:event_txtKategori3ActionPerformed
 
-    private void jTextField13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField13ActionPerformed
+    private void txtKodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKodeActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField13ActionPerformed
+    }//GEN-LAST:event_txtKodeActionPerformed
 
-    private void jTextField14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField14ActionPerformed
+    private void txtKode2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKode2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField14ActionPerformed
+    }//GEN-LAST:event_txtKode2ActionPerformed
 
-    private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
+    private void txtKategori2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKategori2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox2ActionPerformed
+    }//GEN-LAST:event_txtKategori2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+
+    int pilihan = JOptionPane.showConfirmDialog(
+            this,
+            "Yakin ingin keluar?",
+            "Konfirmasi Keluar",
+            JOptionPane.YES_NO_OPTION);
+
+    if (pilihan == JOptionPane.YES_OPTION) {
+        this.dispose();                    // tutup dashboard
+        new LoginView().setVisible(true);  // buka halaman login lagi
+    }
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void Table1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table1MouseClicked
+
+    int baris = jTable1.getSelectedRow();
+    if (baris < 0) return;
+
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+
+    String id       = model.getValueAt(baris, 0).toString();
+    String kode     = model.getValueAt(baris, 1).toString();
+    String nama     = model.getValueAt(baris, 2).toString();
+    String kategori = model.getValueAt(baris, 3).toString();
+    String harga    = model.getValueAt(baris, 4).toString();
+    int stok        = Integer.parseInt(model.getValueAt(baris, 5).toString());
+
+    // Isi form Edit
+    txtId2.setText(id);
+    txtKode2.setText(kode);
+    txtNama2.setText(nama);
+    txtKategori2.setSelectedItem(kategori.toUpperCase());
+    txtHarga2.setText(harga);
+    txtStok2.setValue(stok);
+
+    // Isi form Hapus sekalian (untuk nanti)
+    txtId3.setText(id);
+    txtKode3.setText(kode);
+    txtNama3.setText(nama);
+    txtKategori3.setSelectedItem(kategori.toUpperCase());
+    txtHarga3.setText(harga);
+    txtStok3.setValue(stok);
+
+    }//GEN-LAST:event_Table1MouseClicked
+
+    private void txtKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKategoriActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtKategoriActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+         new KasirDashboardView().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton5ActionPerformed
+private void tampilData() {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
+
+    try {
+        Connection conn = Koneksi.getConnection();
+        Statement st = conn.createStatement();
+        ResultSet rs = st.executeQuery("SELECT * FROM menu");
+
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("kode_menu"),
+                rs.getString("nama_menu"),
+                rs.getString("kategori"),
+                rs.getDouble("harga"),
+                rs.getInt("stok")
+            });
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, e.getMessage());
+    }
+}
     /**
      * @param args the command line arguments
      */
@@ -629,9 +866,7 @@ public class AdminDashboardView extends javax.swing.JFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -657,24 +892,55 @@ public class AdminDashboardView extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JSpinner jSpinner2;
-    private javax.swing.JSpinner jSpinner3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTabbedPane jTabbedPane3;
     private javax.swing.JTabbedPane jTabbedPane4;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField13;
-    private javax.swing.JTextField jTextField14;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField7;
-    private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
+    private javax.swing.JTextField txtHarga;
+    private javax.swing.JTextField txtHarga2;
+    private javax.swing.JTextField txtHarga3;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtId2;
+    private javax.swing.JTextField txtId3;
+    private javax.swing.JComboBox<String> txtKategori;
+    private javax.swing.JComboBox<String> txtKategori2;
+    private javax.swing.JComboBox<String> txtKategori3;
+    private javax.swing.JTextField txtKode;
+    private javax.swing.JTextField txtKode2;
+    private javax.swing.JTextField txtKode3;
+    private javax.swing.JTextField txtNama;
+    private javax.swing.JTextField txtNama2;
+    private javax.swing.JTextField txtNama3;
+    private javax.swing.JSpinner txtStok;
+    private javax.swing.JSpinner txtStok2;
+    private javax.swing.JSpinner txtStok3;
     // End of variables declaration//GEN-END:variables
+
+    private void bersihkanFormTambah() {
+    txtId.setText("");
+    txtKode.setText("");
+    txtNama.setText("");
+    txtHarga.setText("");
+    txtKategori.setSelectedIndex(0);
+    txtStok.setValue(0);
+}
+
+   private void bersihkanFormEdit() {
+    txtId.setText("");
+    txtKode.setText("");
+    txtNama.setText("");
+    txtHarga.setText("");
+    txtKategori.setSelectedIndex(0);
+    txtStok.setValue(0);
+
+}
+
+    private void bersihkanFormHapus() {
+    txtId.setText("");
+    txtKode.setText("");
+    txtNama.setText("");
+    txtHarga.setText("");
+    txtKategori.setSelectedIndex(0);
+    txtStok.setValue(0);
+    }
 }

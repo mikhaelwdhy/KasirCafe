@@ -17,6 +17,8 @@ public class RiwayatTransaksiView extends javax.swing.JFrame {
      */
     public RiwayatTransaksiView() {
         initComponents();
+         muatRiwayat();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -127,6 +129,7 @@ public class RiwayatTransaksiView extends javax.swing.JFrame {
         jButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 10)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("KEMBALI");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -174,6 +177,52 @@ public class RiwayatTransaksiView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+               this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+    public static void buatTabel() {
+        String sql = "CREATE TABLE IF NOT EXISTS riwayat_transaksi ("
+                + "id INT AUTO_INCREMENT PRIMARY KEY, "
+                + "faktur VARCHAR(20), "
+                + "tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP, "
+                + "kategori VARCHAR(100), "
+                + "total DOUBLE, "
+                + "metode VARCHAR(10))";
+        try (java.sql.Connection conn = Config.Koneksi.getConnection();
+             java.sql.Statement st = conn.createStatement()) {
+            st.execute(sql);
+        } catch (java.sql.SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void muatRiwayat() {
+        buatTabel();
+        javax.swing.table.DefaultTableModel model =
+                (javax.swing.table.DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+
+        String sql = "SELECT faktur, tanggal, kategori, total, metode "
+                + "FROM riwayat_transaksi ORDER BY tanggal DESC";
+        java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("dd/MM/yyyy, HH:mm");
+
+        try (java.sql.Connection conn = Config.Koneksi.getConnection();
+             java.sql.Statement st = conn.createStatement();
+             java.sql.ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getString("faktur"),
+                    fmt.format(rs.getTimestamp("tanggal")),
+                    rs.getString("kategori"),
+                    String.format("Rp %,d", (long) rs.getDouble("total")).replace(',', '.'),
+                    rs.getString("metode")
+                });
+            }
+        } catch (java.sql.SQLException e) {
+            e.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }
     /**
      * @param args the command line arguments
      */

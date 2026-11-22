@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package View;
-
+import java.text.SimpleDateFormat;
+import java.util.Date;
 /**
  *
  * @author hp
@@ -17,6 +18,7 @@ public class CetakStrukView extends javax.swing.JFrame {
      */
     public CetakStrukView() {
         initComponents();
+        txtItems.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 11));
     }
 
     /**
@@ -29,38 +31,34 @@ public class CetakStrukView extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel27 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lblFaktur = new javax.swing.JLabel();
+        lblTanggal = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
+        lblMetode = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        jLabel19 = new javax.swing.JLabel();
-        jLabel20 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jLabel23 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
-        jLabel25 = new javax.swing.JLabel();
-        jLabel26 = new javax.swing.JLabel();
-        jLabel28 = new javax.swing.JLabel();
-        jLabel29 = new javax.swing.JLabel();
+        lblSubtotal = new javax.swing.JLabel();
+        lblTotal = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtItems = new javax.swing.JTextArea();
 
         jLabel27.setText("jLabel27");
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setRows(5);
+        jScrollPane1.setViewportView(jTextArea1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -81,40 +79,20 @@ public class CetakStrukView extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(111, 78, 55));
         jLabel3.setText("TANGGAL");
 
-        jLabel4.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel4.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel4.setText("1101");
+        lblFaktur.setBackground(new java.awt.Color(111, 78, 55));
+        lblFaktur.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        lblFaktur.setForeground(new java.awt.Color(111, 78, 55));
+        lblFaktur.setText("1101");
 
-        jLabel5.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel5.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel5.setText("21/11/2026, 18:05");
+        lblTanggal.setBackground(new java.awt.Color(111, 78, 55));
+        lblTanggal.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        lblTanggal.setForeground(new java.awt.Color(111, 78, 55));
+        lblTanggal.setText("21/11/2026, 18:05");
 
         jLabel6.setBackground(new java.awt.Color(111, 78, 55));
         jLabel6.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(111, 78, 55));
         jLabel6.setText("DAFTAR PESANAN");
-
-        jLabel7.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel7.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel7.setText("QTY");
-
-        jLabel8.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel8.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel8.setText("NAMA MENU");
-
-        jLabel9.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel9.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel9.setText("HARGA");
-
-        jLabel10.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel10.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel10.setText("SUBTOTAL");
 
         jLabel11.setBackground(new java.awt.Color(111, 78, 55));
         jLabel11.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
@@ -136,15 +114,15 @@ public class CetakStrukView extends javax.swing.JFrame {
         jLabel14.setForeground(new java.awt.Color(111, 78, 55));
         jLabel14.setText("METODE");
 
-        jLabel15.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel15.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel15.setText("QRIS");
+        lblMetode.setBackground(new java.awt.Color(111, 78, 55));
+        lblMetode.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        lblMetode.setForeground(new java.awt.Color(111, 78, 55));
+        lblMetode.setText("QRIS");
 
-        jLabel16.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel16.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel16.setText("LUNAS");
+        lblStatus.setBackground(new java.awt.Color(111, 78, 55));
+        lblStatus.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        lblStatus.setForeground(new java.awt.Color(111, 78, 55));
+        lblStatus.setText("LUNAS");
 
         jLabel17.setBackground(new java.awt.Color(111, 78, 55));
         jLabel17.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
@@ -162,49 +140,21 @@ public class CetakStrukView extends javax.swing.JFrame {
         jButton1.setText("TUTUP");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jLabel19.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel19.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel19.setText("2");
+        lblSubtotal.setBackground(new java.awt.Color(111, 78, 55));
+        lblSubtotal.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        lblSubtotal.setForeground(new java.awt.Color(111, 78, 55));
+        lblSubtotal.setText("84,000");
 
-        jLabel20.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel20.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel20.setText("2");
+        lblTotal.setBackground(new java.awt.Color(111, 78, 55));
+        lblTotal.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        lblTotal.setForeground(new java.awt.Color(111, 78, 55));
+        lblTotal.setText("84,000");
 
-        jLabel21.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel21.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel21.setText("Iced Americano");
-
-        jLabel22.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel22.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel22.setText("Croissant Butter");
-
-        jLabel23.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel23.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel23.setText("44,000");
-
-        jLabel24.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel24.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel24.setText("40,000");
-
-        jLabel25.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel25.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel25.setText("22,000");
-
-        jLabel26.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel26.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel26.setText("20,000");
-
-        jLabel28.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel28.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        jLabel28.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel28.setText("84,000");
-
-        jLabel29.setBackground(new java.awt.Color(111, 78, 55));
-        jLabel29.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
-        jLabel29.setForeground(new java.awt.Color(111, 78, 55));
-        jLabel29.setText("84,000");
+        txtItems.setEditable(false);
+        txtItems.setBackground(new java.awt.Color(255, 255, 255));
+        txtItems.setColumns(20);
+        txtItems.setRows(5);
+        jScrollPane2.setViewportView(txtItems);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -212,9 +162,6 @@ public class CetakStrukView extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(92, 92, 92)
-                        .addComponent(jLabel12))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(53, 53, 53)
                         .addComponent(jLabel18))
@@ -230,71 +177,41 @@ public class CetakStrukView extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton1)
+                        .addGap(80, 80, 80))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addGap(80, 80, 80))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel11)
-                                .addGap(40, 40, 40)
-                                .addComponent(jLabel28))))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel14)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel15))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel5))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblTanggal))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel4))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblFaktur))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel17)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel16))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(jLabel8)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jLabel9)
-                                        .addGap(2, 2, 2))
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, 14, Short.MAX_VALUE)
-                                            .addComponent(jLabel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                                .addComponent(jLabel22)
-                                                .addGap(18, 18, 18)
-                                                .addComponent(jLabel26))
-                                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                                .addComponent(jLabel21)
-                                                .addGap(18, 18, 18)
-                                                .addComponent(jLabel25)))
-                                        .addGap(3, 3, 3)))
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addGap(10, 10, 10)
-                                        .addComponent(jLabel10))
-                                    .addComponent(jLabel24, javax.swing.GroupLayout.Alignment.TRAILING)))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblStatus))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel14)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblMetode))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(jLabel23)))))
-                .addGap(22, 22, 22))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel13)
-                .addGap(9, 9, 9)
-                .addComponent(jLabel29)
+                                .addComponent(jLabel12)
+                                .addGap(70, 70, 70))
+                            .addComponent(jScrollPane2)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel13)
+                            .addComponent(jLabel11))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTotal, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblSubtotal, javax.swing.GroupLayout.Alignment.TRAILING))))
                 .addGap(22, 22, 22))
         );
         jPanel2Layout.setVerticalGroup(
@@ -302,53 +219,39 @@ public class CetakStrukView extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel4))
-                .addGap(0, 0, 0)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel5))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel6)
-                .addGap(0, 0, 0)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel9))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel19)
-                    .addComponent(jLabel21)
-                    .addComponent(jLabel23)
-                    .addComponent(jLabel25))
-                .addGap(0, 0, 0)
+                    .addComponent(jLabel2)
+                    .addComponent(lblFaktur))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel20)
-                    .addComponent(jLabel22)
-                    .addComponent(jLabel24)
-                    .addComponent(jLabel26))
-                .addGap(8, 8, 8)
+                    .addComponent(jLabel3)
+                    .addComponent(lblTanggal))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11)
-                    .addComponent(jLabel28))
-                .addGap(0, 0, 0)
+                    .addComponent(lblSubtotal)
+                    .addComponent(jLabel11))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
-                    .addComponent(jLabel29))
-                .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(lblTotal))
+                .addGap(7, 7, 7)
                 .addComponent(jLabel12)
-                .addGap(0, 0, 0)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel14)
-                    .addComponent(jLabel15))
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel17)
-                    .addComponent(jLabel16))
-                .addGap(18, 18, 18)
+                .addGap(4, 4, 4)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addComponent(lblMetode)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblStatus))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel14)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel17)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
                 .addComponent(jButton1)
@@ -370,9 +273,29 @@ public class CetakStrukView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+    private String rp(double nilai) {
+        return String.format("Rp %,d", (long) nilai).replace(',', '.');
+    }
 
+    public void isiStruk(String faktur, String metode, double total,
+                         java.util.List<String[]> items) {
+        // items: tiap baris = {qty, nama, harga, subtotal}
+        lblFaktur.setText(faktur);
+        lblTanggal.setText(new SimpleDateFormat("dd/MM/yyyy, HH:mm").format(new Date()));
+        lblMetode.setText(metode);
+        lblStatus.setText("LUNAS");
+        lblSubtotal.setText(rp(total));
+        lblTotal.setText(rp(total));
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("%-3s %-12s %8s %8s%n", "QTY", "MENU", "HARGA", "SUBTOTAL"));
+        for (String[] it : items) {
+        sb.append(String.format("%-3s %-12s %8s %8s%n", it[0], it[1], it[2], it[3]));
+        }
+        txtItems.setText(sb.toString());
+    }
     /**
      * @param args the command line arguments
      */
@@ -401,34 +324,26 @@ public class CetakStrukView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JLabel lblFaktur;
+    private javax.swing.JLabel lblMetode;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblSubtotal;
+    private javax.swing.JLabel lblTanggal;
+    private javax.swing.JLabel lblTotal;
+    private javax.swing.JTextArea txtItems;
     // End of variables declaration//GEN-END:variables
 }
